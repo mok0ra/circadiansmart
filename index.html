@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CircadianSmart – Simulationsmodell</title>
+<title>CircadianSmart – Simulation Model</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -134,7 +134,7 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);
   </header>
   <div class="grid g-top">
     <div class="card">
-      <h2>Simulierte Uhr</h2>
+      <h2>Simulated Clock</h2>
       <div class="clock mono" id="clock">--:--:--</div>
       <div class="phase" id="phase">–</div>
       <div class="row" style="margin-top:16px;gap:6px">
@@ -143,52 +143,52 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);
       </div>
       <div class="row" style="margin-top:10px;gap:6px">
         <input type="time" id="setT" step="60" value="07:29">
-        <button class="b" id="setBtn" title="Uhr direkt stellen (wechselt bei Sprung von Abend auf 00:00–03:59 automatisch auf den Folgetag)">Uhr stellen</button>
+        <button class="b" id="setBtn" title="Set clock directly (automatically advances to the next day when jumping from evening to 00:00–03:59)">Set Clock</button>
       </div>
       <div class="row" style="margin-top:6px;gap:6px">
-        <button class="b" id="reset">↺ Zurücksetzen</button>
+        <button class="b" id="reset">↺ Reset</button>
       </div>
     </div>
     <div class="card">
-      <h2>Eingaben (Ereignisse)</h2>
+      <h2>Inputs (Events)</h2>
       <div class="row" style="gap:8px">
-        <button class="b act nfc" id="bNfc">📱 NFC-Tag scannen</button>
+        <button class="b act nfc" id="bNfc">📱 Scan NFC Tag</button>
         <button class="b extras-tg" id="bExtras" aria-expanded="false">+ Extras</button>
         <div class="extras-wrap" id="extrasWrap">
-          <button class="b act ext" id="bExt">⏱ +30 Min. Extender</button>
-          <button class="b act sos" id="bSos">🆘 Notfall-Bailout</button>
+          <button class="b act ext" id="bExt">⏱ +30 min Extender</button>
+          <button class="b act sos" id="bSos">🆘 Emergency Bailout</button>
         </div>
       </div>
-      <h2 style="margin-top:16px">Tagesablauf</h2>
+      <h2 style="margin-top:16px">Daily Timeline</h2>
       <div class="tl" id="tl"></div>
       <div class="legend">
-        <span><i style="background:var(--teal)"></i>Wachfenster (14 h)</span>
-        <span><i style="background:var(--amber)"></i>Vorwarnung (T−30)</span>
-        <span><i style="background:var(--red)"></i>Hard Cut-Off (ab T bis Morgen-Scan)</span>
-        <span><i style="background:#fff"></i>jetzt</span>
+        <span><i style="background:var(--teal)"></i>Wake Window (14 h)</span>
+        <span><i style="background:var(--amber)"></i>Pre-Warning (T−30)</span>
+        <span><i style="background:var(--red)"></i>Hard Cut-Off (T until Morning Scan)</span>
+        <span><i style="background:#fff"></i>Now</span>
       </div>
     </div>
   </div>
 
   <div class="grid g-3" style="margin-top:14px">
     <div class="card">
-      <h2>Wohnung (physische Welt)</h2>
+      <h2>Apartment (Physical World)</h2>
       <div class="room" id="room">
         <div class="devs">
-          <div class="dev off" id="devLicht"><div class="ic bulb">💡</div><div class="st" id="dLicht"></div><div class="sub">light.deckenlicht</div></div>
-          <div class="dev off" id="devKaffee"><div class="ic coffee">☕</div><div class="st" id="dKaffee"></div><div class="sub">switch.siebtrager_socket_1</div></div>
+          <div class="dev off" id="devLicht"><div class="ic bulb">💡</div><div class="st" id="dLicht"></div><div class="sub">light.ceiling_light</div></div>
+          <div class="dev off" id="devKaffee"><div class="ic coffee">☕</div><div class="st" id="dKaffee"></div><div class="sub">switch.espresso_socket_1</div></div>
           <div class="dev off" id="devMusik"><div class="ic music">🎵</div><div class="st" id="dMusik"></div><div class="sub" id="dVol">echo_plus</div></div>
-          <div class="dev on" id="devPc"><div class="ic pc" id="dPcIc">💻</div><div class="st" id="dPc"></div><div class="sub">Desktop-PC</div></div>
+          <div class="dev on" id="devPc"><div class="ic pc" id="dPcIc">💻</div><div class="st" id="dPc"></div><div class="sub">Desktop PC</div></div>
         </div>
-        <div class="bubble"><div class="who">Alexa-Sprachausgabe (media_player.echo_plus)</div><div id="say" class="mut">–</div></div>
+        <div class="bubble"><div class="who">Alexa Voice Output (media_player.echo_plus)</div><div id="say" class="mut">–</div></div>
       </div>
     </div>
     <div class="card">
-      <h2>Home Assistant · Hilfsvariablen</h2>
+      <h2>Home Assistant · Helper Variables</h2>
       <table id="vars"></table>
     </div>
     <div class="card">
-      <h2>Ereignisprotokoll</h2>
+      <h2>Event Log</h2>
       <div class="log mono" id="log"></div>
     </div>
   </div>
@@ -197,9 +197,9 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);
 <div class="below-fold">
   <div class="term">
     <div class="tbar"><span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
-      <b>ha@circadiansmart</b><span>— Home Assistant · aktiver YAML-Code &amp; Live-Log</span><span class="sp"></span>
-      <button class="tbtn on" id="tFollow" title="Springt automatisch zur gerade ausgelösten Automation">⇢ Auto-Follow</button>
-      <label><input type="checkbox" id="tDbg"> DEBUG anzeigen</label>
+      <b>ha@circadiansmart</b><span>— Home Assistant · Active YAML &amp; Live Log</span><span class="sp"></span>
+      <button class="tbtn on" id="tFollow" title="Automatically jumps to the currently triggered automation">⇢ Auto-Follow</button>
+      <label><input type="checkbox" id="tDbg"> Show DEBUG</label>
       <button class="tbtn" id="tClear">clear</button>
     </div>
     <div class="tgrid">
@@ -215,13 +215,13 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--mut);
       </div>
     </div>
   </div>
-  <p class="note">Simulationsmodell auf Basis der Home-Assistant-Konfiguration (<span class="mono">continue_on_error: true</span>, 14-Stunden-Wachfenster, zustandsbasierte PC-Sperre über <span class="mono">input_boolean.pc_sperre_aktiv</span> + <span class="mono">time_pattern (/30 s)</span> bis zum nächsten Morgen-Scan oder Notfall-Bailout).</p>
+  <p class="note">Simulation model based on the Home Assistant configuration (<span class="mono">continue_on_error: true</span>, 14-hour wake window, state-based PC lock via <span class="mono">input_boolean.pc_lock_active</span> + <span class="mono">time_pattern (/30 s)</span> until the next Morning Scan or Emergency Bailout).</p>
 </div>
 
 <script>
-/* ======================= Hilfsfunktionen ======================= */
+/* ======================= Utilities ======================= */
 const MIN=60000, H=3600000;
-const BASE=new Date(2026,10,16,0,0,0).getTime(); // 16.11.2026
+const BASE=new Date(2026,10,16,0,0,0).getTime(); // 2026-11-16
 const pad=n=>String(n).padStart(2,'0');
 const hm=ms=>{if(ms==null)return '–';const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};
 const hms=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())};
@@ -231,16 +231,16 @@ const dts=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+
 const parseHM=s=>{const p=s.split(':').map(Number);return (p[0]*3600+p[1]*60+(p[2]||0))*1000};
 
 const AUTOS=[
- ['weiche','00 NFC Master-Weiche','Webhook master_nfc'],
- ['morgen','01 Morgen-Scan','Weiche / morgen_scan'],
- ['extender','Extender (+30 min)','Weiche / Button'],
- ['vorwarnung','02 Vorwarnung (T-30m)','Zeit = schlaf_warnung'],
- ['letzte','02b Letzte Warnung (T-5m)','Template: jetzt ≥ T − 5 min'],
- ['cutoff','03 Hard Cut-Off','Zeit = schlaf_cutoff'],
- ['pcsperre','04 PC-Sperre (alle 30 s)','time_pattern: /30 s (wenn pc_sperre_aktiv = on)'],
+ ['weiche','00 NFC Master Router','Webhook master_nfc'],
+ ['morgen','01 Morning Scan','Router / morning_scan'],
+ ['extender','Extender (+30 min)','Router / Button'],
+ ['vorwarnung','02 Pre-Warning (T-30m)','Time = sleep_warning'],
+ ['letzte','02b Final Warning (T-5m)','Template: now ≥ T − 5 min'],
+ ['cutoff','03 Hard Cut-Off','Time = sleep_cutoff'],
+ ['pcsperre','04 PC Lock (every 30 s)','time_pattern: /30 s (if pc_lock_active = on)'],
 ];
 
-/* ======================= Modell ======================= */
+/* ======================= Simulation Engine ======================= */
 class Sim{
   constructor(o){
     this.t=o.start; this.onLog=o.onLog||null; this.onTrace=o.onTrace||null; this.onAlarm=o.onAlarm||null;
@@ -253,30 +253,30 @@ class Sim{
     this.alarm={at:midnight(o.start)+parseHM('07:30:00'),ringing:false,dismissed:false};
   }
   emit(k,m){const e={t:this.t,k,m};this.log.push(e);if(this.log.length>500)this.log.shift();if(this.onLog)this.onLog(e)}
-  speak(x){this.say={t:this.t,text:x};this.emit('alexa','🔊 „'+x+'“')}
+  speak(x){this.say={t:this.t,text:x};this.emit('alexa','🔊 "'+x+'"')}
   later(ms,fn,tag){this.queue.push({at:this.t+ms,fn,tag:tag||null})}
   syncTpl(){const T=this.ha.T;this.tpl.letzte=T!=null&&this.t>=T-5*MIN}
   clearPcSperre(reason,unlockPc){
     if(this.ha.pcSperre){
       this.ha.pcSperre=false;
-      this.st('input_boolean.pc_sperre_aktiv','off');
-      this.emit('cond','■ input_boolean.pc_sperre_aktiv = off ('+reason+')');
+      this.st('input_boolean.pc_lock_active','off');
+      this.emit('cond','■ input_boolean.pc_lock_active = off ('+reason+')');
     }
     if(unlockPc&&this.dev.pc==='gesperrt'){
       this.dev.pc='entsperrt';
-      this.emit('dev','💻 PC wieder entsperrt ('+reason+')');
-      this.st('pc.status','entsperrt');
+      this.emit('dev','💻 PC unlocked ('+reason+')');
+      this.st('pc.status','unlocked');
     }
   }
   step(){
     const prev=this.t; this.t+=1000;
     if(this.queue.length){const due=this.queue.filter(q=>q.at<=this.t).sort((a,b)=>a.at-b.at);
       if(due.length){this.queue=this.queue.filter(q=>q.at>this.t);due.forEach(q=>q.fn())}}
-    // Wecker um 07:30 Uhr klingelt → Simulation pausiert bis zum NFC-Scan
+    // 07:30 alarm rings → simulation pauses automatically until NFC tag is scanned
     if(!this.alarm.dismissed&&!this.alarm.ringing&&prev<this.alarm.at&&this.alarm.at<=this.t){
       this.alarm.ringing=true;
-      this.emit('warn','⏰ Wecker klingelt (07:30) – Simulation pausiert, bitte NFC-Tag scannen!');
-      if(this.onTrace)this.onTrace({t:this.t,a:null,src:'core',lvl:'WARNING',msg:'Wecker (07:30) aktiv – warte auf NFC-Scan zum Abschalten'});
+      this.emit('warn','⏰ Alarm ringing (07:30) – simulation paused, please scan the NFC tag!');
+      if(this.onTrace)this.onTrace({t:this.t,a:null,src:'core',lvl:'WARNING',msg:'Alarm (07:30) ringing – waiting for NFC scan to dismiss'});
       if(this.onAlarm)this.onAlarm();
       return;
     }
@@ -286,20 +286,20 @@ class Sim{
     const lw=T!=null&&this.t>=T-5*MIN;
     if(lw&&!this.tpl.letzte)this.run('letzte');
     this.tpl.letzte=lw;
-    // Zustandsbasierte 30-Sekunden-PC-Sperre (time_pattern seconds: "/30")
+    // State-based 30-second PC lock (time_pattern seconds: "/30")
     if(this.ha.pcSperre&&!this.ha.notfall&&new Date(this.t).getSeconds()%30===0){
       this.run('pcsperre');
     }
   }
   setClock(ms){
-    // Falls 01 Morgen-Scan gerade im 4-Sekunden-Delay ist und vorwärts gesprungen wird, zuerst sauber abschließen
+    // Flush pending 4s morning delay if jumping forward
     if(ms>this.t&&this.queue.length){
       const morgenDue=this.queue.filter(q=>q.tag==='morgen'&&q.at<=ms);
       if(morgenDue.length){
         this.queue=this.queue.filter(q=>!(q.tag==='morgen'&&q.at<=ms));
         morgenDue.forEach(q=>{this.t=q.at;q.fn()});
       }
-      // Fällige 1-Stunden-Auto-Aus-Timer (Siebträger / Spotify) beim Vorwärtssprung ebenfalls ausführen
+      // Flush due 1-hour auto-off timers (espresso / Spotify) when jumping forward
       const autoOffDue=this.queue.filter(q=>q.tag==='auto_off'&&q.at<=ms).sort((a,b)=>a.at-b.at);
       if(autoOffDue.length){
         this.queue=this.queue.filter(q=>!(q.tag==='auto_off'&&q.at<=ms));
@@ -307,7 +307,6 @@ class Sim{
       }
     }
     if(ms<this.t){
-      // Bei Rückwärtssprung laufende Timer aufräumen; falls vor T, PC-Sperrflag & PC zurücksetzen
       if(this.queue.length){
         this.queue=[];
         AUTOS.forEach(a=>{this.autos[a[0]].running=false});
@@ -316,231 +315,229 @@ class Sim{
       if(this.ha.T!=null&&ms<this.ha.T){this.ha.pcSperre=false;this.dev.pc='entsperrt'}
     }
     if(ms>this.alarm.at){this.alarm.dismissed=true;this.alarm.ringing=false}
-    this.t=ms;this.syncTpl();this.emit('user','⏱ Uhr gestellt auf '+hms(ms));
+    this.t=ms;this.syncTpl();this.emit('user','⏱ Clock set to '+hms(ms));
   }
   run(name,opt){
     const a=this.autos[name];
-    if(a.running){this.emit('warn',AUTOS.find(x=>x[0]===name)[1]+' läuft bereits (mode: single) – Auslöser ignoriert');return}
+    if(a.running){this.emit('warn',AUTOS.find(x=>x[0]===name)[1]+' already running (mode: single) – trigger ignored');return}
     a.running=true; this['a_'+name](()=>{a.running=false},opt||{});
   }
   mark(n){const a=this.autos[n];a.last=this.t;a.count++;this.emit('auto','▶ '+AUTOS.find(x=>x[0]===n)[1])}
-  /* --- Trace für das Terminal --- */
+  /* --- Terminal Trace --- */
   tr(a,key,msg,lvl,quiet){if(this.onTrace)this.onTrace({t:this.t,a,key,msg,lvl:lvl||'INFO',quiet})}
   st(ent,val){if(this.onTrace)this.onTrace({t:this.t,a:null,src:'core',lvl:'DEBUG',msg:'state_changed  '+ent+' → '+val})}
-  /* --- Eingaben --- */
+  /* --- Inputs --- */
   webhook(){
     if(this.alarm.ringing){
       this.alarm.ringing=false;this.alarm.dismissed=true;
-      this.emit('calc','⏰ Wecker (Schlaf-App) lokal durch NFC-Scan deaktiviert – Simulation läuft weiter');
+      this.emit('calc','⏰ Alarm app dismissed locally via NFC scan – resuming simulation');
     }else if(!this.alarm.dismissed){
       this.alarm.dismissed=true;
     }
-    this.emit('user','📱 NFC-Tag gescannt → MacroDroid HTTP POST /api/webhook/master_nfc');
-    if(this.onTrace)this.onTrace({t:this.t,src:'http',msg:'POST /api/webhook/master_nfc   ← Smartphone (MacroDroid / NFC-Tag)'});
+    this.emit('user','📱 NFC tag scanned → MacroDroid HTTP POST /api/webhook/master_nfc');
+    if(this.onTrace)this.onTrace({t:this.t,src:'http',msg:'POST /api/webhook/master_nfc   ← Smartphone (MacroDroid / NFC Tag)'});
     this.run('weiche');
   }
   extenderDirect(){
-    this.emit('user','⏱ +30 Min. Extender ausgelöst');
+    this.emit('user','⏱ +30 min Extender triggered');
     this.run('extender');
   }
   bailout(){
-    this.tr('bailout','trig','Skript script.schlaf_notfall_bailout gestartet');
-    this.ha.notfall=true;this.tr('bailout','on','input_boolean.turn_on  input_boolean.schlaf_override');this.st('input_boolean.schlaf_override','on');
-    this.emit('user','🆘 Notfall-Bailout → input_boolean.schlaf_override = on');
-    this.tr('bailout','sperre_off','input_boolean.turn_off  input_boolean.pc_sperre_aktiv');
-    this.clearPcSperre('Notfall-Bailout',true);
+    this.tr('bailout','trig','Script script.sleep_emergency_bailout started');
+    this.ha.notfall=true;this.tr('bailout','on','input_boolean.turn_on  input_boolean.sleep_override');this.st('input_boolean.sleep_override','on');
+    this.emit('user','🆘 Emergency Bailout → input_boolean.sleep_override = on');
+    this.tr('bailout','sperre_off','input_boolean.turn_off  input_boolean.pc_lock_active');
+    this.clearPcSperre('Emergency Bailout',true);
     const wasBlinking=this.autos.vorwarnung.running||this.warnBlinkStartReal!=null;
     if(wasBlinking){
       this.queue=this.queue.filter(q=>q.tag!=='vorwarnung');
       this.autos.vorwarnung.running=false;
       this.warnBlinkStartReal=null;
     }
-    if(wasBlinking||this.dev.licht==='warm'){this.dev.licht='an';this.emit('dev','💡 Warnlicht beendet → Deckenlicht normal an');this.st('light.deckenlicht','on')}
+    if(wasBlinking||this.dev.licht==='warm'){this.dev.licht='an';this.emit('dev','💡 Warning light cancelled → ceiling light back on');this.st('light.ceiling_light','on')}
     this.tr('bailout','say','notify.alexa_media (media_player.echo_plus) → announce');
-    this.speak('Notfallmodus aktiv. Die Abschaltung ist bis morgen früh ausgesetzt.');
+    this.speak('Emergency mode active. Shutdown is suspended until tomorrow morning.');
   }
-  /* --- Automationen --- */
+  /* --- Automations --- */
   a_weiche(done){
-    this.mark('weiche'); this.tr('weiche','trig','Webhook master_nfc empfangen: Running automation actions');
+    this.mark('weiche'); this.tr('weiche','trig','Webhook master_nfc received: Running automation actions');
     const h=new Date(this.t).getHours();
     if(h>=4&&h<12){
-      this.tr('weiche','c1','choose: Option 1 (04:00–12:00) erfüllt → automation.trigger schlaf_system_01_morgen_scan (skip_condition: true)');
-      this.emit('branch','Weiche: 04:00–12:00 Uhr → 01 Morgen-Scan');this.run('morgen');
+      this.tr('weiche','c1','choose: Option 1 (04:00–12:00) matched → automation.trigger sleep_system_01_morning_scan (skip_condition: true)');
+      this.emit('branch','Router: 04:00–12:00 → 01 Morning Scan');this.run('morgen');
     }
     else if(h>=21||h<3){
-      this.tr('weiche','c1','choose: Option 1 (04:00–12:00) nicht erfüllt','DEBUG');
-      this.tr('weiche','c2','choose: Option 2 (21:00–03:00) erfüllt → automation.trigger schlaf_system_extender, skip_condition: false');
-      this.emit('branch','Weiche: 21:00–03:00 Uhr → Extender');this.run('extender');
+      this.tr('weiche','c1','choose: Option 1 (04:00–12:00) not matched','DEBUG');
+      this.tr('weiche','c2','choose: Option 2 (21:00–03:00) matched → automation.trigger sleep_system_extender, skip_condition: false');
+      this.emit('branch','Router: 21:00–03:00 → Extender');this.run('extender');
     }
     else{
-      this.tr('weiche','def','choose: keine Option erfüllt → default: media_player.play_media (custom: sag Master-Scan tagsüber nicht aktiv)');
-      this.emit('branch','Weiche: Zeitfenster gesperrt → Standardfall');this.speak('Master-Scan tagsüber nicht aktiv');
+      this.tr('weiche','def','choose: no branch matched → default: media_player.play_media (custom: say Master scan is not active during the day)');
+      this.emit('branch','Router: time window blocked → default');this.speak('Master scan is not active during the day');
     }
     done();
   }
   a_morgen(done){
     this.mark('morgen'); const now=this.t;
-    // PC-Sperre aus der Nacht beenden, alte Auto-Off-Timer und Blink-Zustände aufräumen
-    this.tr('morgen','sperre_off','input_boolean.turn_off  input_boolean.pc_sperre_aktiv');
-    this.clearPcSperre('neuer Morgen-Scan',true);
+    this.tr('morgen','sperre_off','input_boolean.turn_off  input_boolean.pc_lock_active');
+    this.clearPcSperre('new Morning Scan',true);
     this.queue=this.queue.filter(q=>q.tag!=='auto_off'&&q.tag!=='vorwarnung');
     this.autos.vorwarnung.running=false;
     this.warnBlinkStartReal=null;
-    this.tr('morgen','licht','light.turn_on  light.deckenlicht');
-    this.dev.licht='an';this.emit('dev','💡 Deckenlicht an');this.st('light.deckenlicht','on');
-    this.tr('morgen','kaffee','switch.turn_on  switch.siebtrager_socket_1');
-    this.dev.kaffee=true;this.st('switch.siebtrager_socket_1','on');
+    this.tr('morgen','licht','light.turn_on  light.ceiling_light');
+    this.dev.licht='an';this.emit('dev','💡 Ceiling light on');this.st('light.ceiling_light','on');
+    this.tr('morgen','kaffee','switch.turn_on  switch.espresso_socket_1');
+    this.dev.kaffee=true;this.st('switch.espresso_socket_1','on');
     this.later(H,()=>{
       if(this.dev.kaffee){
         this.dev.kaffee=false;
-        this.tr('morgen','kaffee_off','switch.turn_off  switch.siebtrager_socket_1 (Auto-Aus nach 1 h)');
-        this.emit('dev','☕ Siebträger-Steckdose nach 1 h automatisch aus');
-        this.st('switch.siebtrager_socket_1','off');
+        this.tr('morgen','kaffee_off','switch.turn_off  switch.espresso_socket_1 (auto-off after 1 h)');
+        this.emit('dev','☕ Espresso smart plug auto-off after 1 h');
+        this.st('switch.espresso_socket_1','off');
       }
     },'auto_off');
-    this.tr('morgen','alexa','media_player.play_media  media_player.echo_plus (routine: "Siebträger vorheizen")');
-    this.emit('dev','☕ Siebträger-Steckdose an (Auto-Aus nach 1 h) · Alexa-Routine „Siebträger vorheizen“');
+    this.tr('morgen','alexa','media_player.play_media  media_player.echo_plus (routine: "Preheat Espresso Machine")');
+    this.emit('dev','☕ Espresso plug on (auto-off after 1 h) · Alexa routine "Preheat Espresso Machine"');
     this.tr('morgen','delay','delay 00:00:04 …');
     this.later(4000,()=>{
       this.tr('morgen','vol','media_player.volume_set  media_player.echo_plus  volume_level: 0.3');
-      this.tr('morgen','musik','media_player.play_media  media_player.echo_plus  custom: "spiele Playlist Relaxing Home Mix auf Spotify im Zufallsmodus"');
-      this.dev.vol=30;this.dev.musik=true;this.emit('dev','🎵 nach 4 s: Lautstärke 30 %, Spotify „Relaxing Home Mix“ (Auto-Aus nach 1 h)');this.st('media_player.echo_plus','playing (volume 0.3)');
+      this.tr('morgen','musik','media_player.play_media  media_player.echo_plus  custom: "play playlist Relaxing Home Mix on Spotify in shuffle mode"');
+      this.dev.vol=30;this.dev.musik=true;this.emit('dev','🎵 after 4 s: volume 30%, Spotify "Relaxing Home Mix" (auto-off after 1 h)');this.st('media_player.echo_plus','playing (volume 0.3)');
       this.later(H,()=>{
         if(this.dev.musik){
           this.dev.musik=false;this.dev.vol=0;
-          this.tr('morgen','musik_off','media_player.media_stop  media_player.echo_plus (Spotify Auto-Aus nach 1 h)');
-          this.emit('dev','🎵 Spotify nach 1 h automatisch aus');
+          this.tr('morgen','musik_off','media_player.media_stop  media_player.echo_plus (Spotify auto-off after 1 h)');
+          this.emit('dev','🎵 Spotify auto-off after 1 h');
           this.st('media_player.echo_plus','idle');
         }
       },'auto_off');
-      this.tr('morgen','notfall','input_boolean.turn_off  input_boolean.schlaf_override');
-      this.ha.notfall=false;this.emit('calc','input_boolean.schlaf_override = off');this.st('input_boolean.schlaf_override','off');
+      this.tr('morgen','notfall','input_boolean.turn_off  input_boolean.sleep_override');
+      this.ha.notfall=false;this.emit('calc','input_boolean.sleep_override = off');this.st('input_boolean.sleep_override','off');
       this.ha.auf=now;this.extCount=0;
-      this.tr('morgen','auf','input_datetime.set_datetime  input_datetime.aufstehzeit = '+ts(now));this.st('input_datetime.aufstehzeit',dts(now));
+      this.tr('morgen','auf','input_datetime.set_datetime  input_datetime.wake_time = '+ts(now));this.st('input_datetime.wake_time',dts(now));
       const a=now+50400000, b=midnight(now)+85500000;
       this.ha.T=Math.min(a,b);this.ha.V=this.ha.T-30*MIN;this.syncTpl();
-      this.tr('morgen','calc','Template: [ '+ts(now)+' + 50400 , '+ts(midnight(now))+' + 85500 ] | min = '+ts(this.ha.T)+(a>b?'   (Clamping auf 23:45!)':''));
-      this.st('input_datetime.schlaf_cutoff',dts(this.ha.T));
-      this.tr('morgen','vor','Template: '+ts(this.ha.T)+' − 1800 = '+ts(this.ha.V));this.st('input_datetime.schlaf_warnung',dts(this.ha.V));
-      this.emit('calc','Abschaltzeit T = min('+hm(a)+' ; 23:45) = '+hm(this.ha.T)+(a>b?'  ← Clamping':'')+' · Vorwarnung V = '+hm(this.ha.V));
+      this.tr('morgen','calc','Template: [ '+ts(now)+' + 50400 , '+ts(midnight(now))+' + 85500 ] | min = '+ts(this.ha.T)+(a>b?'   (clamped to 23:45!)':''));
+      this.st('input_datetime.sleep_cutoff',dts(this.ha.T));
+      this.tr('morgen','vor','Template: '+ts(this.ha.T)+' − 1800 = '+ts(this.ha.V));this.st('input_datetime.sleep_warning',dts(this.ha.V));
+      this.emit('calc','Cut-Off T = min('+hm(a)+' ; 23:45) = '+hm(this.ha.T)+(a>b?'  ← clamped':'')+' · Pre-Warning V = '+hm(this.ha.V));
       done();
     },'morgen');
   }
   a_extender(done){
     const h=new Date(this.t).getHours();
     if(!(h>=21||h<3)){
-      this.tr('extender','cond','Condition failed: Uhrzeit '+hms(this.t)+' liegt außerhalb von 21:00–03:00 Uhr → Abbruch','WARNING');
-      this.emit('cond','✗ Extender blockiert: nur zwischen 21:00 und 03:00 Uhr aktiv (aktuell '+hm(this.t)+' Uhr)');
+      this.tr('extender','cond','Condition failed: time '+hms(this.t)+' is outside 21:00–03:00 → aborted','WARNING');
+      this.emit('cond','✗ Extender blocked: only active between 21:00 and 03:00 (currently '+hm(this.t)+')');
       done();return;
     }
     const a=this.autos.extender;
     if(a.last!=null&&this.t-a.last<=20*MIN){
       const diffSec=Math.round((this.t-a.last)/1000);
-      this.tr('extender','cond','Condition failed: (now() - last_triggered) = '+diffSec+' s (≤ 1200 s Cooldown) → Abbruch ohne Aktion','WARNING');
-      this.emit('cond','✗ Extender blockiert: letzte Verlängerung vor '+Math.floor(diffSec/60)+' min '+pad(diffSec%60)+' s (≤ 20 min Cooldown)');
+      this.tr('extender','cond','Condition failed: (now() - last_triggered) = '+diffSec+' s (≤ 1200 s cooldown) → aborted','WARNING');
+      this.emit('cond','✗ Extender blocked: last extension '+Math.floor(diffSec/60)+'m '+pad(diffSec%60)+'s ago (≤ 20 min cooldown)');
       done();return;
     }
-    this.tr('extender','cond','Condition erfüllt: last_triggered '+(a.last==null?'none':'vor '+Math.round((this.t-a.last)/1000)+' s')+' (> 1200 s)');
+    this.tr('extender','cond','Condition passed: last_triggered '+(a.last==null?'none':Math.round((this.t-a.last)/1000)+' s ago')+' (> 1200 s)');
     if(this.ha.T==null){
-      this.tr('extender','calc','input_datetime.schlaf_cutoff ist unknown – zuerst Morgen-Scan ausführen','ERROR');
-      this.emit('cond','✗ Extender ohne Wirkung: Keine Abschaltzeit (schlaf_cutoff) gespeichert');
+      this.tr('extender','calc','input_datetime.sleep_cutoff is unknown – run Morning Scan first','ERROR');
+      this.emit('cond','✗ Extender ignored: no cut-off time (sleep_cutoff) set');
       done();return;
     }
     this.mark('extender');
     const old=this.ha.T;
     this.ha.T+=30*MIN;this.ha.V=this.ha.T-30*MIN;this.extCount++;this.syncTpl();
-    // Falls PC-Sperre bereits aktiv war und die neue Abschaltzeit wieder in der Zukunft liegt, Flag zurücksetzen & PC entsperren
     if(this.ha.T>this.t&&this.ha.pcSperre){
       this.clearPcSperre('Extender +30 min',true);
     }
-    this.tr('extender','calc','Template: '+ts(old)+' + 1800 = '+ts(this.ha.T));this.st('input_datetime.schlaf_cutoff',dts(this.ha.T));
-    this.tr('extender','vor','Template: '+ts(this.ha.T)+' − 1800 = '+ts(this.ha.V));this.st('input_datetime.schlaf_warnung',dts(this.ha.V));
-    this.emit('calc','Extender: T +30 min → '+hm(this.ha.T)+' · V neu '+hm(this.ha.V)+' (Verlängerung Nr. '+this.extCount+')');
+    this.tr('extender','calc','Template: '+ts(old)+' + 1800 = '+ts(this.ha.T));this.st('input_datetime.sleep_cutoff',dts(this.ha.T));
+    this.tr('extender','vor','Template: '+ts(this.ha.T)+' − 1800 = '+ts(this.ha.V));this.st('input_datetime.sleep_warning',dts(this.ha.V));
+    this.emit('calc','Extender: T +30 min → '+hm(this.ha.T)+' · new V '+hm(this.ha.V)+' (extension #'+this.extCount+')');
     const cap=midnight(this.ha.auf??this.t)+85500000;
     if(this.ha.T>cap){
-      this.emit('warn','Hinweis: Abschaltzeit liegt nach 23:45 Uhr');
-      this.tr('extender','calc','Abschaltzeit '+hm(this.ha.T)+' überschreitet 23:45 Uhr','WARNING');
+      this.emit('warn','Note: cut-off is now past 23:45');
+      this.tr('extender','calc','Cut-off '+hm(this.ha.T)+' exceeds 23:45 cap','WARNING');
     }
-    this.tr('extender','say','notify.alexa_media (media_player.echo_plus) → "Verlängert. Neue Abschaltzeit '+hm(this.ha.T)+' Uhr."');
-    this.speak('Verlängert. Neue Abschaltzeit '+hm(this.ha.T)+' Uhr.');
+    this.tr('extender','say','notify.alexa_media (media_player.echo_plus) → "Extended. New cut-off time is '+hm(this.ha.T)+'."');
+    this.speak('Extended. New cut-off time is '+hm(this.ha.T)+'.');
     done();
   }
   a_vorwarnung(done){
-    this.tr('vorwarnung','trig','Zeitauslöser: input_datetime.schlaf_warnung = '+dts(this.ha.V));
-    if(this.ha.notfall){this.tr('vorwarnung','cond','Condition failed: input_boolean.schlaf_override = on','WARNING');this.emit('cond','✗ 02 Vorwarnung übersprungen (schlaf_override = on)');done();return}
-    this.tr('vorwarnung','cond','Condition erfüllt: input_boolean.schlaf_override = off');
+    this.tr('vorwarnung','trig','Time trigger: input_datetime.sleep_warning = '+dts(this.ha.V));
+    if(this.ha.notfall){this.tr('vorwarnung','cond','Condition failed: input_boolean.sleep_override = on','WARNING');this.emit('cond','✗ 02 Pre-Warning skipped (sleep_override = on)');done();return}
+    this.tr('vorwarnung','cond','Condition passed: input_boolean.sleep_override = off');
     this.mark('vorwarnung');
     this.tr('vorwarnung','say','notify.alexa_media (media_player.echo_plus) → announce');
-    this.speak('In 30 Minuten ist Schluss für heute.');
-    this.tr('vorwarnung','licht','repeat.count: 3 → Warnlicht blinkt 3× je 1 s (2200 K, 40 %) und geht danach aus');
-    this.emit('dev','💡 Warnlicht blinkt 3× kurz (je 1 s) und geht anschließend aus');
+    this.speak('30 minutes left until shutdown.');
+    this.tr('vorwarnung','licht','repeat.count: 3 → warning light blinks 3× for 1 s (2200 K, 40%) then turns off');
+    this.emit('dev','💡 Warning light blinks 3× briefly (1 s each) and turns off');
     this.warnBlinkStartReal=(typeof performance!=='undefined'?performance.now():null);
     let stepIdx=0;
     const blinkStep=()=>{
       if(!this.autos.vorwarnung.running||this.ha.notfall){done();return}
       const on=(stepIdx%2===0);
       this.dev.licht=on?'warm':'aus';
-      this.st('light.deckenlicht',on?'on (2200 K, 40 %)':'off');
+      this.st('light.ceiling_light',on?'on (2200 K, 40%)':'off');
       stepIdx++;
       if(stepIdx<6){
         this.later(1000,blinkStep,'vorwarnung');
       }else{
-        this.tr('vorwarnung','licht_off','light.turn_off  light.deckenlicht (nach 3× Blinken aus)');
+        this.tr('vorwarnung','licht_off','light.turn_off  light.ceiling_light (off after 3 blinks)');
         done();
       }
     };
     blinkStep();
   }
   a_letzte(done){
-    this.tr('letzte','trig','Template-Auslöser wahr: now().timestamp() ≥ schlaf_cutoff − 300');
-    if(this.ha.notfall){this.tr('letzte','cond','Condition failed: input_boolean.schlaf_override = on','WARNING');this.emit('cond','✗ 02b Letzte Warnung übersprungen (schlaf_override = on)');done();return}
-    this.tr('letzte','cond','Condition erfüllt: input_boolean.schlaf_override = off');
-    this.mark('letzte');this.tr('letzte','say','notify.alexa_media (media_player.echo_plus) → announce');this.speak('Noch fünf Minuten bis zur Abschaltung.');done();
+    this.tr('letzte','trig','Template trigger true: now().timestamp() ≥ sleep_cutoff − 300');
+    if(this.ha.notfall){this.tr('letzte','cond','Condition failed: input_boolean.sleep_override = on','WARNING');this.emit('cond','✗ 02b Final Warning skipped (sleep_override = on)');done();return}
+    this.tr('letzte','cond','Condition passed: input_boolean.sleep_override = off');
+    this.mark('letzte');this.tr('letzte','say','notify.alexa_media (media_player.echo_plus) → announce');this.speak('Five minutes left until shutdown.');done();
   }
   a_cutoff(done){
-    this.tr('cutoff','trig','Zeitauslöser: input_datetime.schlaf_cutoff = '+dts(this.ha.T));
-    if(this.ha.notfall){this.tr('cutoff','cond','Condition failed: input_boolean.schlaf_override = on','WARNING');this.emit('cond','✗ 03 Hard Cut-Off übersprungen (schlaf_override = on)');done();return}
-    this.tr('cutoff','cond','Condition erfüllt: input_boolean.schlaf_override = off');
+    this.tr('cutoff','trig','Time trigger: input_datetime.sleep_cutoff = '+dts(this.ha.T));
+    if(this.ha.notfall){this.tr('cutoff','cond','Condition failed: input_boolean.sleep_override = on','WARNING');this.emit('cond','✗ 03 Hard Cut-Off skipped (sleep_override = on)');done();return}
+    this.tr('cutoff','cond','Condition passed: input_boolean.sleep_override = off');
     this.mark('cutoff');
-    this.tr('cutoff','licht','light.turn_off  light.deckenlicht');
-    this.dev.licht='aus';this.st('light.deckenlicht','off');
-    this.tr('cutoff','routine','media_player.play_media  media_player.echo_plus (routine: "Herunterfahren")');
-    this.dev.musik=false;this.dev.vol=0;this.dev.kaffee=false;this.emit('dev','💡 Deckenlicht aus · Alexa-Routine „Herunterfahren“: Musik & Siebträger aus');
-    this.st('media_player.echo_plus','idle');this.st('switch.siebtrager_socket_1','off');
+    this.tr('cutoff','licht','light.turn_off  light.ceiling_light');
+    this.dev.licht='aus';this.st('light.ceiling_light','off');
+    this.tr('cutoff','routine','media_player.play_media  media_player.echo_plus (routine: "Shutdown")');
+    this.dev.musik=false;this.dev.vol=0;this.dev.kaffee=false;this.emit('dev','💡 Ceiling light off · Alexa routine "Shutdown": music & espresso off');
+    this.st('media_player.echo_plus','idle');this.st('switch.espresso_socket_1','off');
     this.ha.pcSperre=true;
-    this.tr('cutoff','sperre_on','input_boolean.turn_on  input_boolean.pc_sperre_aktiv');
-    this.st('input_boolean.pc_sperre_aktiv','on');
+    this.tr('cutoff','sperre_on','input_boolean.turn_on  input_boolean.pc_lock_active');
+    this.st('input_boolean.pc_lock_active','on');
     this.dev.pc='gesperrt';this.dev.locks++;
-    this.tr('cutoff','lock','shell_command.pc_sperren → returncode 0 (sofortige Sperre; ab jetzt alle 30 s bis Morgen-Scan)');
-    this.emit('dev','🔒 PC gesperrt · input_boolean.pc_sperre_aktiv = on (alle 30 s aktiv bis Morgen-Scan)');
+    this.tr('cutoff','lock','shell_command.lock_pc → returncode 0 (immediate lock; repeating every 30 s until Morning Scan)');
+    this.emit('dev','🔒 PC locked · input_boolean.pc_lock_active = on (active every 30 s until Morning Scan)');
     done();
   }
   a_pcsperre(done){
     this.autos.pcsperre.last=this.t;this.autos.pcsperre.count++;
     this.dev.pc='gesperrt';this.dev.locks++;
-    this.tr('pcsperre','lock','shell_command.pc_sperren → returncode 0  (30-s-Takt #'+this.autos.pcsperre.count+')','DEBUG');
+    this.tr('pcsperre','lock','shell_command.lock_pc → returncode 0  (30s tick #'+this.autos.pcsperre.count+')','DEBUG');
     done();
   }
   phase(){
     const {T,V,notfall,pcSperre}=this.ha,t=this.t;
-    if(this.alarm.ringing)return['⏰ Wecker klingelt – NFC-Tag scannen!','var(--amber)'];
-    if(notfall)return['Notfall-Bailout aktiv','var(--red)'];
+    if(this.alarm.ringing)return['⏰ Alarm ringing – Scan NFC Tag!','var(--amber)'];
+    if(notfall)return['Emergency Bailout Active','var(--red)'];
     if(T==null)return['',''];
-    if(pcSperre)return['Hard Cut-Off – PC gesperrt (30 s)','var(--red)'];
+    if(pcSperre)return['Hard Cut-Off – PC Locked (30 s)','var(--red)'];
     if(t>=T)return['Hard Cut-Off','var(--red)'];
-    if(t>=T-5*MIN&&t<T)return['Letzte Warnung','#f07b4f'];
-    if(t>=V&&t<T)return['Vorwarnung','var(--amber)'];
-    if(t<T)return['Tag – Wachfenster läuft','var(--teal)'];
-    return['Warten auf Morgen-Scan','#3a4060'];
+    if(t>=T-5*MIN&&t<T)return['Final Warning','#f07b4f'];
+    if(t>=V&&t<T)return['Pre-Warning','var(--amber)'];
+    if(t<T)return['Day – Wake Window Active','var(--teal)'];
+    return['Waiting for Morning Scan','#3a4060'];
   }
 }
 
-/* ======================= Terminal: YAML-Code & Log ======================= */
+/* ======================= Terminal: YAML & Live Log ======================= */
 const $=id=>document.getElementById(id);
 
 const CODE={
-weiche:{file:'automations/00_master_weiche.yaml',src:()=>`alias: "Schlaf-System: 00 NFC Master-Weiche"
-description: "Zentrale Weiche: Morgen (04:00-12:00), Extender (21:00-03:00), Tag geblockt"
+weiche:{file:'automations/00_master_router.yaml',src:()=>`alias: "Sleep System: 00 NFC Master Router"
+description: "Central router: Morning (04:00-12:00), Extender (21:00-03:00), daytime blocked"
 triggers:
   - trigger: webhook                                 #@trig
     webhook_id: master_nfc
@@ -555,7 +552,7 @@ actions:
         sequence:
           - action: automation.trigger
             target:
-              entity_id: automation.schlaf_system_01_morgen_scan
+              entity_id: automation.sleep_system_01_morning_scan
             data:
               skip_condition: true
       - conditions:                                  #@c2
@@ -565,7 +562,7 @@ actions:
         sequence:
           - action: automation.trigger
             target:
-              entity_id: automation.schlaf_system_extender
+              entity_id: automation.sleep_system_extender
             data:
               skip_condition: false
     default:                                         #@def
@@ -574,36 +571,36 @@ actions:
           entity_id: media_player.echo_plus
         data:
           media:
-            media_content_id: sag Master-Scan tagsüber nicht aktiv
+            media_content_id: say Master scan is not active during the day
             media_content_type: custom
         continue_on_error: true
 mode: single`},
-morgen:{file:'automations/01_morgen_scan.yaml',src:()=>`alias: "Schlaf-System: 01 Morgen-Scan"
-description: "Morgen-Routine & Timer (T+14h / max 23:45), beendet PC-Sperrschleife"
+morgen:{file:'automations/01_morning_scan.yaml',src:()=>`alias: "Sleep System: 01 Morning Scan"
+description: "Morning routine, 1 h auto-off, unlock PC, calculate cut-off (T+14h / max 23:45)"
 triggers:
   - trigger: webhook
-    webhook_id: morgen_scan
+    webhook_id: morning_scan
     allowed_methods: [POST, GET]
     local_only: false
 actions:
   - action: input_boolean.turn_off                   #@sperre_off
     target:
-      entity_id: input_boolean.pc_sperre_aktiv
+      entity_id: input_boolean.pc_lock_active
     continue_on_error: true
   - action: light.turn_on                            #@licht
     target:
-      entity_id: light.deckenlicht
+      entity_id: light.ceiling_light
     continue_on_error: true
   - action: switch.turn_on                           #@kaffee
     target:
-      entity_id: switch.siebtrager_socket_1
+      entity_id: switch.espresso_socket_1
     continue_on_error: true
   - action: media_player.play_media                  #@alexa
     target:
       entity_id: media_player.echo_plus
     data:
       media:
-        media_content_id: Siebträger vorheizen
+        media_content_id: Preheat Espresso Machine
         media_content_type: routine
     continue_on_error: true
   - delay: "00:00:04"                                #@delay
@@ -618,22 +615,22 @@ actions:
       entity_id: media_player.echo_plus
     data:
       media:
-        media_content_id: spiele Playlist Relaxing Home Mix auf Spotify im Zufallsmodus
+        media_content_id: play playlist Relaxing Home Mix on Spotify in shuffle mode
         media_content_type: custom
     continue_on_error: true
   - action: input_boolean.turn_off                   #@notfall
     target:
-      entity_id: input_boolean.schlaf_override
+      entity_id: input_boolean.sleep_override
     continue_on_error: true
   - action: input_datetime.set_datetime              #@auf
     target:
-      entity_id: input_datetime.aufstehzeit
+      entity_id: input_datetime.wake_time
     data:
       timestamp: "{{ as_timestamp(now()) }}"
     continue_on_error: true
   - action: input_datetime.set_datetime              #@calc
     target:
-      entity_id: input_datetime.schlaf_cutoff
+      entity_id: input_datetime.sleep_cutoff
     data:
       timestamp: >
         {% set dyn_cutoff = as_timestamp(now()) + 50400 %}
@@ -642,71 +639,74 @@ actions:
     continue_on_error: true
   - action: input_datetime.set_datetime              #@vor
     target:
-      entity_id: input_datetime.schlaf_warnung
+      entity_id: input_datetime.sleep_warning
     data:
-      timestamp: "{{ states('input_datetime.schlaf_cutoff') | as_timestamp - 1800 }}"
+      timestamp: "{{ states('input_datetime.sleep_cutoff') | as_timestamp - 1800 }}"
     continue_on_error: true
   - delay: "01:00:00"
   - action: switch.turn_off                          #@kaffee_off
     target:
-      entity_id: switch.siebtrager_socket_1
+      entity_id: switch.espresso_socket_1
     continue_on_error: true
   - action: media_player.media_stop                  #@musik_off
     target:
       entity_id: media_player.echo_plus
     continue_on_error: true
 mode: single`},
-extender:{file:'automations/extender.yaml',src:()=>`alias: "Schlaf-System: Extender"
-description: "Verlängert Abschaltzeit um 30 Minuten (max. einmal alle 20 Minuten)"
+extender:{file:'automations/extender.yaml',src:()=>`alias: "Sleep System: Extender"
+description: "Extends cut-off by 30 minutes (max once every 20 minutes, 21:00-03:00)"
 triggers: []
 conditions:
-  - condition: template                              #@cond
+  - condition: time                                  #@cond
+    after: "21:00:00"
+    before: "03:00:00"
+  - condition: template
     value_template: >
-      {% set last = state_attr('automation.schlaf_system_extender', 'last_triggered') %}
+      {% set last = state_attr('automation.sleep_system_extender', 'last_triggered') %}
       {{ last is none or (now() - last).total_seconds() > 1200 }}
 actions:
   - action: input_datetime.set_datetime              #@calc
     target:
-      entity_id: input_datetime.schlaf_cutoff
+      entity_id: input_datetime.sleep_cutoff
     data:
-      timestamp: "{{ as_timestamp(states('input_datetime.schlaf_cutoff')) + 1800 }}"
+      timestamp: "{{ as_timestamp(states('input_datetime.sleep_cutoff')) + 1800 }}"
     continue_on_error: true
   - action: input_datetime.set_datetime              #@vor
     target:
-      entity_id: input_datetime.schlaf_warnung
+      entity_id: input_datetime.sleep_warning
     data:
-      timestamp: "{{ as_timestamp(states('input_datetime.schlaf_cutoff')) - 1800 }}"
+      timestamp: "{{ as_timestamp(states('input_datetime.sleep_cutoff')) - 1800 }}"
     continue_on_error: true
   - action: notify.alexa_media                       #@say
     data:
       target: [media_player.echo_plus]
       data: { type: announce }
       message: >
-        Verlängert. Neue Abschaltzeit
-        {{ states('input_datetime.schlaf_cutoff')[11:16] }} Uhr.
+        Extended. New cut-off time is
+        {{ states('input_datetime.sleep_cutoff')[11:16] }}.
     continue_on_error: true
 mode: single`},
-vorwarnung:{file:'automations/02_vorwarnung.yaml',src:()=>`alias: "Schlaf-System: 02 Vorwarnung (T-30m)"
+vorwarnung:{file:'automations/02_pre_warning.yaml',src:()=>`alias: "Sleep System: 02 Pre-Warning (T-30m)"
 triggers:
   - trigger: time                                    #@trig
-    at: input_datetime.schlaf_warnung
+    at: input_datetime.sleep_warning
 conditions:
   - condition: state                                 #@cond
-    entity_id: input_boolean.schlaf_override
+    entity_id: input_boolean.sleep_override
     state: "off"
 actions:
   - action: notify.alexa_media                       #@say
     data:
       target: [media_player.echo_plus]
       data: { type: announce }
-      message: "In 30 Minuten ist Schluss für heute."
+      message: "30 minutes left until shutdown."
     continue_on_error: true
   - repeat:                                          #@licht
       count: 3
       sequence:
         - action: light.turn_on
           target:
-            entity_id: light.deckenlicht
+            entity_id: light.ceiling_light
           data:
             color_temp_kelvin: 2200
             brightness_pct: 40
@@ -714,106 +714,106 @@ actions:
         - delay: "00:00:01"
         - action: light.turn_off                     #@licht_off
           target:
-            entity_id: light.deckenlicht
+            entity_id: light.ceiling_light
           continue_on_error: true
         - delay: "00:00:01"
 mode: single`},
-letzte:{file:'automations/02b_letzte_warnung.yaml',src:()=>`alias: "Schlaf-System: 02b Letzte Warnung (T-5m)"
+letzte:{file:'automations/02b_final_warning.yaml',src:()=>`alias: "Sleep System: 02b Final Warning (T-5m)"
 triggers:
   - trigger: template                                #@trig
     value_template: >
       {{ now().timestamp() >=
-         as_timestamp(states('input_datetime.schlaf_cutoff')) - 300 }}
+         as_timestamp(states('input_datetime.sleep_cutoff')) - 300 }}
 conditions:
   - condition: state                                 #@cond
-    entity_id: input_boolean.schlaf_override
+    entity_id: input_boolean.sleep_override
     state: "off"
 actions:
   - action: notify.alexa_media                       #@say
     data:
       target: [media_player.echo_plus]
       data: { type: announce }
-      message: "Noch fünf Minuten bis zur Abschaltung."
+      message: "Five minutes left until shutdown."
     continue_on_error: true
 mode: single`},
-cutoff:{file:'automations/03_hard_cutoff.yaml',src:()=>`alias: "Schlaf-System: 03 Hard Cut-Off (T+14h)"
+cutoff:{file:'automations/03_hard_cutoff.yaml',src:()=>`alias: "Sleep System: 03 Hard Cut-Off (T+14h)"
 triggers:
   - trigger: time                                    #@trig
-    at: input_datetime.schlaf_cutoff
+    at: input_datetime.sleep_cutoff
 conditions:
   - condition: state                                 #@cond
-    entity_id: input_boolean.schlaf_override
+    entity_id: input_boolean.sleep_override
     state: "off"
 actions:
   - action: light.turn_off                           #@licht
     target:
-      entity_id: light.deckenlicht
+      entity_id: light.ceiling_light
     continue_on_error: true
   - action: media_player.play_media                  #@routine
     target:
       entity_id: media_player.echo_plus
     data:
       media:
-        media_content_id: Herunterfahren
+        media_content_id: Shutdown
         media_content_type: routine
     continue_on_error: true
   - action: input_boolean.turn_on                    #@sperre_on
     target:
-      entity_id: input_boolean.pc_sperre_aktiv
+      entity_id: input_boolean.pc_lock_active
     continue_on_error: true
-  - action: shell_command.pc_sperren                 #@lock
+  - action: shell_command.lock_pc                    #@lock
     continue_on_error: true
 mode: single`},
-pcsperre:{file:'automations/04_pc_sperre_30s.yaml',src:()=>`alias: "Schlaf-System: 04 PC-Sperre (alle 30 s)"
-description: "Zustandsbasierte PC-Sperre bis zum nächsten Morgen-Scan oder Notfall-Bailout (überlebt Neustarts)"
+pcsperre:{file:'automations/04_pc_lock_30s.yaml',src:()=>`alias: "Sleep System: 04 PC Lock (every 30 s)"
+description: "State-based overnight PC lock until next Morning Scan or Emergency Bailout (survives restarts)"
 triggers:
   - trigger: time_pattern                            #@trig
     seconds: "/30"
 conditions:
   - condition: state
-    entity_id: input_boolean.pc_sperre_aktiv
+    entity_id: input_boolean.pc_lock_active
     state: "on"
   - condition: state
-    entity_id: input_boolean.schlaf_override
+    entity_id: input_boolean.sleep_override
     state: "off"
 actions:
-  - action: shell_command.pc_sperren                 #@lock
+  - action: shell_command.lock_pc                    #@lock
     continue_on_error: true
 mode: single`},
-bailout:{file:'scripts/notfall_bailout.yaml',src:()=>`schlaf_notfall_bailout:
-  alias: "Schlaf-System: Notfall-Bailout"
+bailout:{file:'scripts/emergency_bailout.yaml',src:()=>`sleep_emergency_bailout:
+  alias: "Sleep System: Emergency Bailout"
   mode: single
   sequence:                                          #@trig
     - action: input_boolean.turn_on                  #@on
       target:
-        entity_id: input_boolean.schlaf_override
+        entity_id: input_boolean.sleep_override
     - action: input_boolean.turn_off                 #@sperre_off
       target:
-        entity_id: input_boolean.pc_sperre_aktiv
+        entity_id: input_boolean.pc_lock_active
     - action: notify.alexa_media                     #@say
       data:
         target: [media_player.echo_plus]
         data: { type: announce }
-        message: "Notfallmodus aktiv. Die Abschaltung ist bis morgen früh ausgesetzt."
+        message: "Emergency mode active. Shutdown is suspended until tomorrow morning."
       continue_on_error: true
-# Deaktiviert pc_sperre_aktiv sofort und setzt die Abschaltung bis zum nächsten Morgen-Scan aus.`},
+# Immediately clears pc_lock_active and suspends shutdowns until tomorrow morning.`},
 helpers:{file:'configuration.yaml',src:()=>`input_datetime:
-  aufstehzeit:    { name: Aufstehzeit,  has_date: true, has_time: true }
-  schlaf_cutoff:  { name: Abschaltzeit, has_date: true, has_time: true }
-  schlaf_warnung: { name: Vorwarnung,   has_date: true, has_time: true }
+  wake_time:     { name: Wake Time,   has_date: true, has_time: true }
+  sleep_cutoff:  { name: Cut-Off,     has_date: true, has_time: true }
+  sleep_warning: { name: Pre-Warning, has_date: true, has_time: true }
 
 input_boolean:
-  schlaf_override: { name: Notfall-Bailout }
-  pc_sperre_aktiv: { name: PC-Sperre aktiv }
+  sleep_override: { name: Emergency Bailout }
+  pc_lock_active: { name: PC Lock Active }
 
 shell_command:
-  pc_sperren: !secret pc_sperren_befehl
+  lock_pc: !secret lock_pc_command
 
 automation: !include_dir_merge_list automations/
 script: !include_dir_merge_named scripts/`},
 };
-const TERM_NAMES={weiche:'00_master_weiche',morgen:'01_morgen_scan',extender:'extender',vorwarnung:'02_vorwarnung',letzte:'02b_letzte_warnung',cutoff:'03_hard_cutoff',pcsperre:'04_pc_sperre_30s',bailout:'notfall_bailout',helpers:'configuration'};
-const HA_ENTITY={weiche:'automation.schlaf_system_00_nfc_master_weiche',morgen:'automation.schlaf_system_01_morgen_scan',extender:'automation.schlaf_system_extender',vorwarnung:'automation.schlaf_system_02_vorwarnung',letzte:'automation.schlaf_system_02b_letzte_warnung',cutoff:'automation.schlaf_system_03_hard_cutoff',pcsperre:'automation.schlaf_system_04_pc_sperre_30s',bailout:'script.schlaf_notfall_bailout'};
+const TERM_NAMES={weiche:'00_master_router',morgen:'01_morning_scan',extender:'extender',vorwarnung:'02_pre_warning',letzte:'02b_final_warning',cutoff:'03_hard_cutoff',pcsperre:'04_pc_lock_30s',bailout:'emergency_bailout',helpers:'configuration'};
+const HA_ENTITY={weiche:'automation.sleep_system_00_nfc_master_router',morgen:'automation.sleep_system_01_morning_scan',extender:'automation.sleep_system_extender',vorwarnung:'automation.sleep_system_02_pre_warning',letzte:'automation.sleep_system_02b_final_warning',cutoff:'automation.sleep_system_03_hard_cutoff',pcsperre:'automation.sleep_system_04_pc_lock_30s',bailout:'script.sleep_emergency_bailout'};
 var term={file:'helpers',follow:true,active:{}}, codeDirty=true, termSeq={sec:0,n:0};
 
 function esc(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -849,7 +849,7 @@ function renderCode(){
   const name=term.file,lines=parseCode(name),act=term.active[name];
   const running=sim&&sim.autos[name]&&sim.autos[name].running;
   $('tFile').textContent='~/config/'+CODE[name].file;
-  $('tAct').innerHTML=act?('zuletzt ausgeführt: <b>'+act.key+'</b> · '+hms(act.t)+(running?' · <span style="color:#5cc98b">läuft</span>':'')):'noch nicht ausgeführt';
+  $('tAct').innerHTML=act?('last executed: <b>'+act.key+'</b> · '+hms(act.t)+(running?' · <span style="color:#5cc98b">running</span>':'')):'not yet executed';
   let first=-1;
   $('tCode').innerHTML=lines.map((l,i)=>{const on=act&&l.blocks.includes(act.key);if(on&&first<0)first=i;
     return '<div class="cl'+(on?(running?' hot':' warm'):'')+'"><span class="ln">'+(on&&l.key===act.key?'▶':(i+1))+'</span><span>'+(hl(l.txt)||' ')+'</span></div>'}).join('');
@@ -857,7 +857,7 @@ function renderCode(){
     const top=el.offsetTop-box.offsetTop;if(top<box.scrollTop||top>box.scrollTop+box.clientHeight-60)box.scrollTop=Math.max(0,top-60)}
   else $('tCode').scrollTop=0;
 }
-function termReset(){term.active={};codeDirty=true;const l=$('tLog');if(l){l.innerHTML='';termLine('sys','Home Assistant · CircadianSmart geladen: 7 Automationen, 1 Skript, 5 Hilfsvariablen');termLine('sys','$ tail -f /config/home-assistant.log')}}
+function termReset(){term.active={};codeDirty=true;const l=$('tLog');if(l){l.innerHTML='';termLine('sys','Home Assistant · CircadianSmart loaded: 7 automations, 1 script, 5 helpers');termLine('sys','$ tail -f /config/home-assistant.log')}}
 function termLine(kind,msg,t,lvl,src){
   const l=$('tLog');const d=document.createElement('div');
   if(kind==='sys'){d.className='tsys';d.textContent=msg}
@@ -877,13 +877,13 @@ function onTrace(e){
   termLine('log',e.msg,e.t,e.lvl,src);
 }
 
-/* ======================= UI-Zustand ======================= */
+/* ======================= UI State ======================= */
 let sim, speed=1, running=true, lastSig='', lastRs='', acc=0;
 const logEl=$('log');
 function setRunning(r){
   running=r;
   if(!r)acc=0;
-  $('play').textContent=running?'⏸ Pause':'▶ Weiter';
+  $('play').textContent=running?'⏸ Pause':'▶ Resume';
 }
 function addLog(e){
   const d=document.createElement('div');d.className='k-'+e.k;
@@ -893,7 +893,7 @@ function addLog(e){
 function newSim(){
   logEl.innerHTML='';termReset();lastSig='';setRunning(true);
   sim=new Sim({start:BASE+parseHM('07:25:00'),onLog:addLog,onTrace,onAlarm:()=>setRunning(false)});
-  sim.emit('user','Simulation gestartet (07:25 · PC gesperrt) – Wecker klingelt um 07:30 Uhr.');
+  sim.emit('user','Simulation started (07:25 · PC locked) – alarm rings at 07:30.');
 }
 newSim();
 
@@ -903,14 +903,14 @@ const spEl=$('speeds');
 SP.forEach(s=>{const b=document.createElement('button');b.className='b';b.textContent=s+'×';b.onclick=()=>{speed=s;drawSpeeds()};spEl.append(b)});
 function drawSpeeds(){[...spEl.children].forEach((b,i)=>b.classList.toggle('on',SP[i]===speed))}drawSpeeds();
 $('play').onclick=()=>{
-  if(sim.alarm.ringing){sim.emit('warn','⏰ Wecker klingelt – bitte zuerst auf „NFC-Tag scannen“ klicken!');render();return}
+  if(sim.alarm.ringing){sim.emit('warn','⏰ Alarm ringing – please click "Scan NFC Tag" first!');render();return}
   setRunning(!running);
 };
 $('setBtn').onclick=()=>{
   const v=$('setT').value;if(!v)return;
   const targetHM=parseHM(v);
   let t=midnight(sim.t)+targetHM;
-  // Korrekter Tageswechsel über Mitternacht (z. B. 23:30 → 00:15 springt auf den Folgetag)
+  // Proper midnight rollover (e.g., 23:30 → 00:15 advances to the next day)
   if(new Date(sim.t).getHours()>=12&&targetHM<4*H)t+=24*H;
   sim.setClock(t);render();
 };
@@ -967,30 +967,30 @@ function render(){
     if(el<5000)dispLicht=(Math.floor(el/1000)%2===0)?'warm':'aus';
     else s.warnBlinkStartReal=null;
   }
-  const L={an:['An','#ffe59a','on'],warm:['Warnlicht (2200 K)','#f4a261','warm'],aus:['Aus','#7d849f','off']}[dispLicht];
+  const L={an:['On','#ffe59a','on'],warm:['Warning Light (2200 K)','#f4a261','warm'],aus:['Off','#7d849f','off']}[dispLicht];
   $('dLicht').textContent=L[0];$('dLicht').style.color=L[1];
   $('devLicht').className='dev '+L[2];
   $('room').style.background={an:'radial-gradient(circle at 50% 0,#ffd16655,#161a2d 70%)',warm:'radial-gradient(circle at 50% 0,#e76f5155,#161a2d 70%)',aus:'#0b0d18'}[dispLicht];
-  $('dKaffee').textContent=s.dev.kaffee?'Heizt vor':'Aus';$('dKaffee').style.color=s.dev.kaffee?'#f4c08e':'#7d849f';
+  $('dKaffee').textContent=s.dev.kaffee?'Preheating':'Off';$('dKaffee').style.color=s.dev.kaffee?'#f4c08e':'#7d849f';
   $('devKaffee').className='dev '+(s.dev.kaffee?'on':'off');
-  $('dMusik').textContent=s.dev.musik?'Spielt (Spotify)':'Aus';$('dMusik').style.color=s.dev.musik?'#9be7c4':'#7d849f';
+  $('dMusik').textContent=s.dev.musik?'Playing (Spotify)':'Off';$('dMusik').style.color=s.dev.musik?'#9be7c4':'#7d849f';
   $('devMusik').className='dev '+(s.dev.musik?'on':'off');
-  $('dVol').textContent='echo_plus · Lautstärke '+s.dev.vol+' %';
+  $('dVol').textContent='echo_plus · Volume '+s.dev.vol+'%';
   const pcLocked=s.dev.pc==='gesperrt';
-  $('dPc').textContent=pcLocked?'Gesperrt':'Entsperrt';$('dPc').style.color=pcLocked?'#ff9b85':'#9be7c4';
+  $('dPc').textContent=pcLocked?'Locked':'Unlocked';$('dPc').style.color=pcLocked?'#ff9b85':'#9be7c4';
   $('devPc').className='dev '+(pcLocked?'locked':'on');
   $('dPcIc').textContent=pcLocked?'🔒':'💻';
-  if(s.say){const age=(s.t-s.say.t)/1000;$('say').textContent='„'+s.say.text+'“  ('+hm(s.say.t)+')';$('say').style.opacity=age<120?1:.5;$('say').classList.remove('mut')}
+  if(s.say){const age=(s.t-s.say.t)/1000;$('say').textContent='"'+s.say.text+'"  ('+hm(s.say.t)+')';$('say').style.opacity=age<120?1:.5;$('say').classList.remove('mut')}
   else{$('say').textContent='–';$('say').style.opacity=1;$('say').classList.add('mut')}
   const sig=JSON.stringify(s.ha);
   if(sig!==lastSig){
     lastSig=sig;
-    $('vars').innerHTML='<tr><th>Entität (Helfer)</th><th>Typ</th><th>Wert</th></tr>'+
-     row('input_datetime.aufstehzeit','Datum/Uhrzeit',s.ha.auf==null?'–':hm(s.ha.auf))+
-     row('input_datetime.schlaf_cutoff','Datum/Uhrzeit',s.ha.T==null?'–':fmtTimeWithDay(s.ha.T,s.ha.auf)+' <span class="mut">('+Math.round(s.ha.T/1000).toLocaleString('de-DE')+' s)</span>')+
-     row('input_datetime.schlaf_warnung','Datum/Uhrzeit',fmtTimeWithDay(s.ha.V,s.ha.auf))+
-     row('input_boolean.schlaf_override','boolesch',s.ha.notfall?'<span class="pill" style="background:var(--red)">on</span>':'<span class="pill" style="background:#2c3354">off</span>')+
-     row('input_boolean.pc_sperre_aktiv','boolesch',s.ha.pcSperre?'<span class="pill" style="background:var(--red)">on</span>':'<span class="pill" style="background:#2c3354">off</span>');
+    $('vars').innerHTML='<tr><th>Entity (Helper)</th><th>Type</th><th>Value</th></tr>'+
+     row('input_datetime.wake_time','datetime',s.ha.auf==null?'–':hm(s.ha.auf))+
+     row('input_datetime.sleep_cutoff','datetime',s.ha.T==null?'–':fmtTimeWithDay(s.ha.T,s.ha.auf)+' <span class="mut">('+Math.round(s.ha.T/1000).toLocaleString('en-US')+' s)</span>')+
+     row('input_datetime.sleep_warning','datetime',fmtTimeWithDay(s.ha.V,s.ha.auf))+
+     row('input_boolean.sleep_override','boolean',s.ha.notfall?'<span class="pill" style="background:var(--red)">on</span>':'<span class="pill" style="background:#2c3354">off</span>')+
+     row('input_boolean.pc_lock_active','boolean',s.ha.pcSperre?'<span class="pill" style="background:var(--red)">on</span>':'<span class="pill" style="background:#2c3354">off</span>');
   }
 }
 function row(a,b,c){return '<tr><td class="mono" style="font-size:12px">'+a+'</td><td class="mut">'+b+'</td><td class="mono">'+c+'</td></tr>'}

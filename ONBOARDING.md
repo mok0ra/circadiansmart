@@ -1,73 +1,73 @@
-# CircadianSmart – Onboarding & KI-Assistent-Leitfaden
+# CircadianSmart – Onboarding & AI Agent Setup Guide
 
-> **Tipp – Direkt mit einer KI einrichten:** Du kannst diese komplette Datei **1:1 kopieren und in einen KI-Assistenten oder KI-Agenten** (z. B. ChatGPT, Claude, Gemini) einfügen. Der Assistent führt dich anschließend Schritt für Schritt durch die Einrichtung, fragt deine persönlichen Zeiten und Geräte ab und erzeugt deine fertige Konfiguration automatisch.
+> **Tip – Set this up with an AI assistant:** You can **copy and paste this entire file 1:1 into any AI assistant or AI agent** (e.g., ChatGPT, Claude, Gemini). The AI will walk you step by step through the setup, ask about your personal wake-up time, hard cut-off time, and smart-home devices, and generate your ready-to-use configuration automatically.
 
 ---
 
-## 1. Was du für den Nachbau brauchst (Voraussetzungen)
+## 1. What You Need (Prerequisites & App Capabilities)
 
 ### Hardware
-- **1× NFC-Tag** (z. B. NTAG215 Sticker, < 1 €) – platziert an einem Ort, für den du morgens wirklich aufstehen musst (z. B. Kaffeemaschine, Bad oder Schreibtisch).
-- **Smartphone mit NFC** (Android oder iOS).
-- **Zentrale / Server zur Geräte-Steuerung:**
-  - **Empfohlen:** **Home Assistant** – z. B. als **Docker-Container**, auf einem **Raspberry Pi**, Mini-PC oder **Heim-Server** (Proxmox, Unraid, NAS). Nur damit laufen dynamische Zeitberechnung, Clamping, 20-Min.-Cooldown, Notfall-Bailout und die zustandsbasierte 30-Sekunden-PC-Sperre vollständig lokal und zuverlässig.
-  - **Alternative (Light-Variante):** Direkte Steuerung über **Alexa-Routinen** (oder Google Home) ohne eigenen Server – einfacher einzurichten, aber ohne dynamische Formelberechnung und PC-Sperre.
-- **Aktoren (optional / je nach Ausstattung):**
-  - Smartes Deckenlicht (z. B. Tuya, Zigbee, Philips Hue)
-  - Smarte Steckdose (z. B. für Espressomaschine / Siebträger)
-  - Sprachassistent / Lautsprecher (z. B. Amazon Echo / Alexa für Ansagen & Musik)
-  - Desktop-PC (optional, per SSH/HTTP-Befehl sperrbar)
+- **1× NFC Tag** (e.g., NTAG215 sticker, < \$1) – placed somewhere that forces you to physically get out of bed (e.g., next to your coffee machine, in the bathroom, or at your desk).
+- **Smartphone with NFC** (Android or iOS).
+- **Smart-Home Hub / Server to control your devices:**
+  - **Recommended:** **Home Assistant** — running as a **Docker container**, on a **Raspberry Pi**, mini-PC, or **home server** (Proxmox, Unraid, NAS). This gives you full local control over webhooks, helper variables, dynamic clamping math, 20-minute cooldowns, emergency bailout, and the state-based 30-second PC lock.
+  - **Alternative (Light Version):** Direct control via **Alexa Routines** (or Google Home) without a home server — quicker to start, but without dynamic cut-off calculations or recurring PC locking.
+- **Devices / Actuators (optional, pick what you have):**
+  - Smart ceiling light (e.g., Tuya, Zigbee, Philips Hue)
+  - Smart plug (e.g., for an espresso machine / coffee maker)
+  - Voice assistant / smart speaker (e.g., Amazon Echo / Alexa for routines, TTS, and Spotify)
+  - Desktop PC (optional, lockable via SSH/HTTP `shell_command`)
 
-### Benötigte App-Fähigkeiten auf dem Smartphone
-1. **Wecker-App mit NFC-Funktion:** Ein Wecker, der sich morgens erst durch das Scannen des NFC-Tags ausschalten lässt (z. B. *Sleep as Android*, *Alarmy* auf Android oder *Kurzbefehle + Wecker* auf iOS).
-2. **Automatisierungs-App mit NFC- & Webhook-Funktion:** Eine App, die beim Scannen desselben NFC-Tags automatisch einen HTTP-Request (`POST` oder `GET`) an deinen Home-Assistant-Webhook sendet (z. B. *MacroDroid* oder *Tasker* auf Android, *Kurzbefehle / Shortcuts* auf iOS).
-
----
-
-## 2. Kurzüberblick: Einrichtung in 4 Schritten
-
-1. **Home Assistant starten** (empfohlen via Docker / Heim-Server / Raspberry Pi) und deine Smart-Home-Geräte (Licht, Steckdose, Alexa/Echo, optional PC-Sperrbefehl) verbinden.
-2. **Helfer & Automatisierungen anlegen:** Die 5 Helfer (`aufstehzeit`, `schlaf_cutoff`, `schlaf_warnung`, `schlaf_override`, `pc_sperre_aktiv`), das Notfall-Bailout-Skript sowie die Automatisierungen (`00 Master-Weiche` bis `04 PC-Sperre`) mit `continue_on_error: true` einrichten (Referenz siehe [`technische_datengrundlage_circadiansmart.md`](./technische_datengrundlage_circadiansmart.md)).
-3. **Webhook aufsetzen:** In der `00 NFC Master-Weiche` eine eigene, zufällige `webhook_id` vergeben (URL: `http://<HOME-ASSISTANT-IP>:8123/api/webhook/<DEINE_WEBHOOK_ID>`).
-4. **NFC-Tag verknüpfen & testen:** Smartphone-Wecker-App + Webhook-App auf denselben NFC-Tag legen und einmal Morgen-Scan, Clamping, Extender und Notfall-Bailout durchtesten.
+### Required Smartphone App Capabilities
+1. **Alarm App with NFC Dismissal:** An alarm clock app that can only be turned off by physically scanning your NFC tag (e.g., *Sleep as Android* or *Alarmy* on Android, or *Apple Shortcuts + Clock* on iOS).
+2. **Automation App with NFC & Webhook Support:** An app that triggers an HTTP webhook request (`POST` or `GET`) whenever you scan that same NFC tag (e.g., *MacroDroid* or *Tasker* on Android, *Apple Shortcuts* on iOS).
 
 ---
 
-## 3. Anweisung für KI-Assistenten / KI-Agenten (1:1 nutzbar)
+## 2. Quick 4-Step Setup Overview
+
+1. **Start Home Assistant** (recommended via Docker / home server / Raspberry Pi) and connect your smart-home devices (light, smart plug, Alexa/Echo, optional PC lock command).
+2. **Create Helpers & Automations:** Add the 5 helpers (`wake_time`, `sleep_cutoff`, `sleep_warning`, `sleep_override`, `pc_lock_active`), the Emergency Bailout script, and the automations (`00 NFC Master Router` through `04 PC Lock /30s`) with `continue_on_error: true` (reference: [`technical_specification.md`](./technical_specification.md)).
+3. **Set Up the Webhook:** Configure a random, private `webhook_id` in `00 NFC Master Router` (URL format: `http://<HOME-ASSISTANT-IP>:8123/api/webhook/<YOUR_WEBHOOK_ID>`).
+4. **Link NFC Tag & Test:** Bind both the alarm app and webhook app to the same NFC tag, then verify Morning Scan, Clamping, Extender Cooldown, and Emergency Bailout.
+
+---
+
+## 3. Ready-to-Use AI Agent Instructions (Paste 1:1)
 
 ```text
-SYSTEM-AUFTRAG FÜR DEN KI-ASSISTENTEN:
-Der Nutzer möchte sein eigenes „CircadianSmart“-System (NFC-gesteuertes, zirkadianes Schlaf-Wach-System) aufbauen.
-Führe den Nutzer strukturiert, freundlich und praxisnah Schritt für Schritt durch das komplette Setup.
+SYSTEM INSTRUCTIONS FOR THE AI ASSISTANT:
+The user wants to build their own personalized "CircadianSmart" system (an NFC-driven circadian sleep-wake automation system).
+Guide the user step by step in a friendly, clear, and practical manner.
 
-PHASE 1 – KURZES INTERVIEW (stelle die Fragen kompakt und übersichtlich, bevor du Code generierst):
-1. Persönlicher Rhythmus & Zeiten:
-   - Wann stehst du normalerweise morgens auf (Werktag / Wochenende)?
-   - Wie lang soll dein dynamisches Wachfenster sein? (Standard: 14 Stunden = 50.400 s)
-   - Wann soll deine maximale Hard-Cut-Off-Zeit (späteste Abschaltzeit / Clamping-Obergrenze) liegen? (Standard: 23:45 Uhr)
-   - In welchem Zeitfenster soll der Morgen-Scan aktiv sein (Standard: 04:00–12:00 Uhr) und wann der +30-Min.-Extender (Standard: 21:00–03:00 Uhr)?
-   - Wie lange sollen Vorwarnung (Standard: T − 30 min, 3× kurzes Blinken) und letzte Warnung (Standard: T − 5 min) vorher greifen?
-2. Infrastruktur & Geräte:
-   - Nutzt du bereits Home Assistant (z. B. Docker, Raspberry Pi, Heim-Server) oder startest du bei Null / mit reinen Alexa-Routinen?
-   - Welche Geräte sollen morgens an- und abends abgeschaltet werden (Licht, Kaffeemaschine/Steckdose, Musik/Alexa, Desktop-PC sperren)? Sollen Geräte wie Kaffeemaschine oder Musik nach z. B. 1 Stunde automatisch ausgehen?
+PHASE 1 – SHORT ONBOARDING INTERVIEW (ask these questions concisely before generating any code):
+1. Personal Schedule & Timing:
+   - When do you normally wake up (weekdays / weekends)?
+   - How long should your dynamic wake window be? (Default: 14 hours = 50,400 s)
+   - What should your maximum Hard Cut-Off time (latest possible bedtime cap / clamping ceiling) be? (Default: 23:45)
+   - Which time window should allow the Morning Scan (Default: 04:00–12:00) and which should trigger the +30 min Extender (Default: 21:00–03:00)?
+   - How far ahead should Pre-Warning (Default: T − 30 min, 3× brief warm light blinks) and Final Warning (Default: T − 5 min) fire?
+2. Infrastructure & Devices:
+   - Do you already run Home Assistant (Docker, Raspberry Pi, home server), or are you starting from scratch / using Alexa Routines only?
+   - Which devices do you want to automate (light, coffee machine smart plug, music/Alexa, desktop PC lock)? Should devices like coffee or Spotify auto-turn-off after 1 hour?
 3. Smartphone & Apps:
-   - Nutzt du Android (Empfehlung: Sleep as Android + MacroDroid) oder iOS (Apple Kurzbefehle)?
+   - Are you on Android (recommended: Sleep as Android + MacroDroid) or iOS (Apple Shortcuts)?
 
-PHASE 2 – INFRASTRUKTUR & WEBHOOK:
-- Falls Home Assistant noch fehlt: Gib eine fertige Docker-Compose-Anleitung (oder Alternative über Alexa-Routinen, falls kein Server gewünscht ist).
-- Erzeuge eine sichere, zufällige webhook_id und erkläre die genaue Einrichtung in der gewählten NFC-/Webhook-App auf dem Smartphone des Nutzers.
+PHASE 2 – INFRASTRUCTURE & WEBHOOK SETUP:
+- If Home Assistant is not yet installed, provide a clean Docker Compose setup (or an Alexa-Routines-only alternative if no server is available).
+- Generate a random, secure webhook_id and provide step-by-step instructions to configure the NFC trigger + HTTP POST webhook in the user's smartphone app.
 
-PHASE 3 – MASSGESCHNEIDERTE KONFIGURATION:
-- Erstelle anhand der Antworten fertigen, kopierbaren Home-Assistant-YAML-Code:
-  1. Helfer (aufstehzeit, schlaf_cutoff, schlaf_warnung, schlaf_override, pc_sperre_aktiv)
-  2. 00 NFC Master-Weiche (zeitbasiertes choose-Routing, skip_condition: false für Extender)
-  3. 01 Morgen-Scan (mit individuellen Zeiten, Clamping-Formel, Auto-Aus-Timer und Reset von pc_sperre_aktiv & schlaf_override)
-  4. Extender (+30 min mit 20-Minuten-Cooldown)
-  5. 02 Vorwarnung & 02b Letzte Warnung (Template-Trigger statt negativem Offset)
-  6. 03 Hard Cut-Off & 04 PC-Sperre (zustandsbasiert per time_pattern alle 30 s bis zum nächsten Morgen-Scan)
-  7. Skript Notfall-Bailout (setzt schlaf_override = on und pc_sperre_aktiv = off)
-- WICHTIG: Verwende auf allen Aktionen `continue_on_error: true`, damit ein einzelnes Offline-Gerät niemals die Timer-Berechnung abbricht.
+PHASE 3 – GENERATE PERSONALIZED CONFIGURATION:
+- Based on the user's answers, generate copy-paste-ready Home Assistant YAML:
+  1. Helpers (wake_time, sleep_cutoff, sleep_warning, sleep_override, pc_lock_active)
+  2. 00 NFC Master Router (time-based choose routing, skip_condition: false when calling Extender)
+  3. 01 Morning Scan (custom wake window, clamping formula, 1 h auto-off timers, reset of pc_lock_active & sleep_override)
+  4. Extender (+30 min with 20-minute cooldown)
+  5. 02 Pre-Warning & 02b Final Warning (template trigger instead of negative time offset)
+  6. 03 Hard Cut-Off & 04 PC Lock (state-based via time_pattern every 30 s until next Morning Scan)
+  7. Script: Emergency Bailout (sets sleep_override = on and pc_lock_active = off)
+- IMPORTANT: Include `continue_on_error: true` on all actions so an unreachable cloud device (e.g., offline smart bulb) never aborts the timer calculation.
 
-PHASE 4 – ABSCHLUSSTEST:
-- Führe den Nutzer zum Schluss durch 4 kurze Funktionstests (Morgen-Scan, Clamping, Extender-Cooldown, Notfall-Bailout) und hilf bei eventuellen Fehlermeldungen.
+PHASE 4 – VERIFICATION CHECKLIST:
+- Walk the user through 4 quick live tests (Morning Scan, Hard Cut-Off Clamping, Extender 20-minute Cooldown, and Emergency Bailout) and help troubleshoot any issues.
 ```
