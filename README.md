@@ -20,4 +20,5 @@ Ein einzelner NFC-Tag steuert zeitabhängig den gesamten Tages- und Abendablauf:
 ## Enthaltene Dateien
 
 - `index.html` / `circadiansmart_sim.html` – Eigenständiges interaktives Browser-Simulationsmodell inkl. Live-YAML-Ansicht & Home-Assistant-Log
+- [`ONBOARDING.md`](./ONBOARDING.md) – Kurzes Setup-Onboarding (direkt 1:1 als Prompt für einen KI-Assistenten nutzbar)
 - [`technische_datengrundlage_circadiansmart.md`](./technische_datengrundlage_circadiansmart.md) – Technische Dokumentation, Datenmodell, Zeitlogik und Home-Assistant-YAML-Automatisierungen
